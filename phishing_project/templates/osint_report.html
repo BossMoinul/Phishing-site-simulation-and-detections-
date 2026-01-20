@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>OSINT Report</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="glow"></div>
+<div class="container">
+  <div class="card">
+    <h1>OSINT REPORT</h1>
+    <div class="subtitle">Public Footprint for: {{ user }}</div>
+    <div class="box">
+        <div class="badge bad">HIGH EXPOSURE</div>
+        <br><br>
+        <p>The following profiles matched this username:</p>
+        <ul>
+            <li>✅ <b>Instagram:</b> instagram.com/{{ user }}</li>
+            <li>✅ <b>Twitter (X):</b> x.com/{{ user }}</li>
+            <li>✅ <b>LinkedIn:</b> linkedin.com/in/{{ user }}</li>
+        </ul>
+    </div>
+    <br>
+    <center><button onclick="window.close()" style="width:200px;">Close Report</button></center>
+  </div>
+</div>
+</body>
+</html>

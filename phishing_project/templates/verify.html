@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Link Verify</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="glow"></div>
+<div class="container">
+  <div class="card">
+    <nav>
+      <a href="/">Login</a>
+      <a href="/verify">Verify Link</a>
+      <a href="/admin-login">Admin</a>
+    </nav>
+    <h1>LINK ANALYZER</h1>
+    <div class="subtitle">Typosquatting & Phishing Detection</div>
+    <form method="post">
+      <input name="url" placeholder="example.com (Try 'facedook.com')" required>
+      <select name="sensitivity">
+        <option value="medium">Sensitivity: Medium</option>
+        <option value="high">Sensitivity: High</option>
+      </select>
+      <button>ANALYZE</button>
+    </form>
+    {% if result %}
+    <div class="box">
+        <div class="badge {{ 'good' if 'SAFE' in result.verdict else 'bad' }}">{{ result.verdict }}</div>
+        <h3>Score: {{ result.score }}/100</h3>
+        <ul>{% for r in result.reasons %}<li>{{ r }}</li>{% endfor %}</ul>
+    </div>
+    {% endif %}
+  </div>
+</div>
+</body>
+</html>

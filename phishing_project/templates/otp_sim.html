@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>OTP A****k</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="glow"></div>
+<div class="container">
+  <div class="card">
+    <nav><a href="/admin">Back to Dashboard</a></nav>
+    <h1>OTP INTERCEPTOR</h1>
+    <div class="subtitle">Bank Account Discovery & OTP Injection</div>
+    <form method="post" action="/otp-tool">
+      <label>Target Phone Number:</label>
+      <input name="phone" placeholder="+880 1XXX-XXXXXX" value="{{ target_phone }}" required>
+      <button>🔍 SCAN FOR LINKED ACCOUNTS</button>
+    </form>
+    {% if results %}
+    <div class="box">
+        <div class="badge good">SCAN COMPLETE</div>
+        <p>Found <b>{{ results|length }}</b> accounts linked to {{ target_phone }}:</p>
+        {% for r in results %}
+        <div style="display:flex; justify-content:space-between; align-items:center; background:rgba(0,0,0,0.3); padding:10px; margin-top:10px; border-radius:8px;">
+            <div><strong style="color:#22d3ee;">🏦 {{ r.bank }}</strong></div>
+            <button onclick="a****k('{{ r.bank }}')" style="width:auto; margin:0; padding:5px 10px; font-size:0.8rem; background:#ef4444;">🚀 SEND OTP</button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</div>
+<script>
+async function a****k(bank) {
+    let res = await fetch('/send-otp-action/'+bank);
+    let txt = await res.text();
+    alert(txt);
+}
+</script>
+</body>
+</html>

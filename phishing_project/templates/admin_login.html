@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Login</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="glow"></div>
+<div class="container">
+  <div class="card">
+    <nav><a href="/">Home</a></nav>
+    <h1>HACKER DASHBOARD LOGIN</h1>
+    <div class="subtitle">RESTRICTED ACCESS</div>
+    <div class="box" style="text-align:center; border-left: 4px solid #eab308;">
+      <span style="color:#94a3b8; font-size:0.9rem;">DEFAULT CREDENTIALS:</span><br>
+      <strong style="color:#eab308; font-size:1.2rem;">User: admin &nbsp;|&nbsp; Pass: admin123</strong>
+    </div>
+    <form method="post">
+      <input name="username" placeholder="Username" required>
+      <input name="password" type="password" placeholder="Password" required>
+      <button>ACCESS DASHBOARD</button>
+    </form>
+    {% if msg %}<div class="warn">{{ msg }}</div>{% endif %}
+  </div>
+</div>
+</body>
+</html>
